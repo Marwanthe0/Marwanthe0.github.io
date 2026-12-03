@@ -39,7 +39,7 @@ export function LinkedinIcon({ className = "size-4", ...props }: React.SVGProps<
   );
 }
 
-export function TwitterIcon({ className = "size-4", ...props }: React.SVGProps<SVGSVGElement>) {
+export function CodeforcesIcon({ className = "size-4", ...props }: React.SVGProps<SVGSVGElement>) {
   return (
     <svg
       role="img"
@@ -52,7 +52,30 @@ export function TwitterIcon({ className = "size-4", ...props }: React.SVGProps<S
       className={className}
       {...props}
     >
-      <path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z" />
+      <rect x="3" y="10" width="4" height="10" rx="1" />
+      <rect x="10" y="4" width="4" height="16" rx="1" />
+      <rect x="17" y="13" width="4" height="7" rx="1" />
+    </svg>
+  );
+}
+
+export function LeetcodeIcon({ className = "size-4", ...props }: React.SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      role="img"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      {...props}
+    >
+      <path d="M14.5 4.5 7 12l7.5 7.5" />
+      <path d="M11 16.5a5 5 0 0 0 7-1" />
+      <path d="M11 7.5a5 5 0 0 1 7 1" />
+      <path d="M11.5 12h8" />
     </svg>
   );
 }

@@ -2,9 +2,11 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { Menu, ArrowUpRight, Code2 } from "lucide-react";
+import { Menu, ArrowUpRight, Terminal } from "lucide-react";
 import { personalInfo } from "@/data/personal";
+import { useScrollY } from "@/hooks/use-scroll-y";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
+import { GithubIcon } from "@/components/shared/icons";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -17,42 +19,34 @@ import {
 
 const NAV_ITEMS = [
   { label: "About", href: "#about" },
-  { label: "Experience", href: "#experience" },
   { label: "Projects", href: "#projects" },
+  { label: "Competitive", href: "#competitive" },
   { label: "Skills", href: "#skills" },
   { label: "Contact", href: "#contact" },
 ];
 
 export function Navbar() {
-  const [scrolled, setScrolled] = React.useState(false);
-
-  React.useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  const scrollY = useScrollY();
+  const scrolled = scrollY > 12;
+  const githubSocial = personalInfo.socials.find((s) => s.platform === "GitHub");
 
   return (
     <header
-      className={`sticky top-0 z-40 w-full transition-all duration-200 ${
-        scrolled
-          ? "border-b border-border/80 bg-background/85 backdrop-blur-md"
-          : "border-b border-transparent bg-background/60 backdrop-blur-xs"
+      className={`sticky top-0 z-40 w-full bg-background transition-colors duration-150 ${
+        scrolled ? "border-b border-border" : "border-b border-transparent"
       }`}
     >
       <div className="mx-auto flex h-14 max-w-3xl items-center justify-between px-4 sm:px-6">
         {/* Brand */}
         <Link
           href="/"
-          className="group flex items-center gap-2 text-sm font-semibold tracking-tight text-foreground transition-colors"
+          className="group flex items-center gap-2 text-sm font-medium tracking-tight text-foreground transition-colors"
         >
-          <span className="flex size-6 items-center justify-center rounded-md border border-border bg-muted/60 text-foreground">
-            <Code2 className="size-3.5" strokeWidth={1.5} />
+          <span className="flex size-6 items-center justify-center rounded-md border border-border bg-muted/50 text-foreground">
+            <Terminal className="size-3.5" strokeWidth={1.5} />
           </span>
-          <span className="font-mono text-xs text-muted-foreground group-hover:text-foreground">
-            {personalInfo.name.toLowerCase().replace(/\s+/g, "")}.dev
+          <span className="font-mono text-xs text-muted-foreground transition-colors group-hover:text-foreground">
+            @{personalInfo.handle}
           </span>
         </Link>
 
@@ -62,7 +56,7 @@ export function Navbar() {
             <Link
               key={item.href}
               href={item.href}
-              className="rounded-md px-2.5 py-1 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted/70 hover:text-foreground"
+              className="rounded-md px-2.5 py-1 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
             >
               {item.label}
             </Link>
@@ -70,18 +64,21 @@ export function Navbar() {
         </nav>
 
         {/* Right Controls */}
-        <div className="flex items-center gap-2">
-          <a
-            href={personalInfo.resumeUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden sm:inline-flex"
-          >
-            <Button variant="outline" size="xs" className="gap-1 text-xs">
-              Resume
-              <ArrowUpRight className="size-3" strokeWidth={1.5} />
-            </Button>
-          </a>
+        <div className="flex items-center gap-1.5">
+          {githubSocial && (
+            <a
+              href={githubSocial.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden sm:inline-flex"
+            >
+              <Button variant="outline" size="xs" className="gap-1.5 text-xs">
+                <GithubIcon className="size-3" />
+                GitHub
+                <ArrowUpRight className="size-3 text-muted-foreground" strokeWidth={1.5} />
+              </Button>
+            </a>
+          )}
 
           <ThemeToggle />
 
@@ -100,14 +97,14 @@ export function Navbar() {
               >
                 <Menu className="size-4" strokeWidth={1.5} />
               </SheetTrigger>
-              <SheetContent side="right" className="w-[280px] p-6">
+              <SheetContent side="right" className="w-[272px] p-6">
                 <SheetHeader className="p-0 text-left">
-                  <SheetTitle className="text-sm font-semibold tracking-tight">
-                    Navigation
+                  <SheetTitle className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
+                    @{personalInfo.handle}
                   </SheetTitle>
                 </SheetHeader>
 
-                <div className="mt-6 flex flex-col gap-1">
+                <nav className="mt-6 flex flex-col gap-1" aria-label="Mobile navigation">
                   {NAV_ITEMS.map((item) => (
                     <SheetClose
                       key={item.href}
@@ -122,21 +119,24 @@ export function Navbar() {
                       <ArrowUpRight className="size-3.5 opacity-50" strokeWidth={1.5} />
                     </SheetClose>
                   ))}
-                </div>
+                </nav>
 
-                <div className="mt-auto border-t border-border pt-6">
-                  <a
-                    href={personalInfo.resumeUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full"
-                  >
-                    <Button variant="outline" size="sm" className="w-full justify-center gap-1.5 text-xs">
-                      Resume
-                      <ArrowUpRight className="size-3.5" strokeWidth={1.5} />
-                    </Button>
-                  </a>
-                </div>
+                {githubSocial && (
+                  <div className="mt-auto border-t border-border pt-5">
+                    <a
+                      href={githubSocial.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="block w-full"
+                    >
+                      <Button variant="outline" size="sm" className="w-full justify-center gap-1.5 text-xs">
+                        <GithubIcon className="size-3.5" />
+                        GitHub Profile
+                        <ArrowUpRight className="size-3.5 text-muted-foreground" strokeWidth={1.5} />
+                      </Button>
+                    </a>
+                  </div>
+                )}
               </SheetContent>
             </Sheet>
           </div>

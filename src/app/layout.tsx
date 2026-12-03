@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { ThemeProvider } from "@/components/layout/theme-provider";
 import { Toaster } from "sonner";
+import { personalInfo } from "@/data/personal";
 import "@/styles/globals.css";
 
 const geistSans = Geist({
@@ -16,26 +17,34 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Marwan Ahmed - Software Engineer",
-    template: "%s | Marwan Ahmed",
+    default: `${personalInfo.name} - Software & ML Engineer`,
+    template: `%s | ${personalInfo.name}`,
   },
-  description:
-    "Software engineer based in Dhaka, Bangladesh. Building web applications, developer tooling, and backend systems.",
-  keywords: ["software engineer", "developer", "portfolio", "next.js", "react", "typescript", "go"],
-  authors: [{ name: "Marwan Ahmed" }],
-  creator: "Marwan Ahmed",
+  description: personalInfo.bio,
+  keywords: [
+    "Shafikul Islam Marwan",
+    "Marwanthe0",
+    "Software Engineer",
+    "ML Engineer",
+    "Competitive Programmer",
+    "ASP.NET Core",
+    "FastAPI",
+    "PyTorch",
+    "JUST",
+  ],
+  authors: [{ name: personalInfo.name, url: "https://github.com/Marwanthe0" }],
+  creator: personalInfo.name,
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://marwan.dev",
-    title: "Marwan Ahmed - Software Engineer",
-    description: "Software engineer building web apps and distributed tools.",
-    siteName: "Marwan Ahmed",
+    title: `${personalInfo.name} - Software & ML Engineer`,
+    description: personalInfo.shortBio,
+    siteName: personalInfo.name,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Marwan Ahmed - Software Engineer",
-    description: "Software engineer building web apps and distributed tools.",
+    title: `${personalInfo.name} - Software & ML Engineer`,
+    description: personalInfo.shortBio,
   },
   robots: {
     index: true,
@@ -71,7 +80,12 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           {children}
-          <Toaster position="bottom-right" richColors />
+          <Toaster
+            position="bottom-right"
+            toastOptions={{
+              className: "font-sans border-border bg-popover text-popover-foreground shadow-xs",
+            }}
+          />
         </ThemeProvider>
       </body>
     </html>

@@ -41,7 +41,7 @@ export async function sendContactMessage(
   //   - Nodemailer
   //   - A webhook to Slack / Discord
   // ---------------------------------------------------------------------------
-  console.log("📨 New contact message:", { name, email, message });
+  console.log("New contact message:", { name, email, message });
 
   // Simulate network delay (remove in production)
   await new Promise((resolve) => setTimeout(resolve, 600));

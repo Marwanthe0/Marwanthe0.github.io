@@ -1,34 +1,61 @@
 import type { PersonalInfo } from "@/types";
 
 export const personalInfo: PersonalInfo = {
-  name: "Marwan Ahmed",
-  title: "Software Engineer",
-  bio: "Software engineer based in Dhaka, Bangladesh. I build web applications, developer tooling, and backend services. Currently working with TypeScript, Next.js, Node.js, and Go.",
-  shortBio: "Software engineer building web apps and distributed tools.",
-  email: "marwan@example.com",
-  location: "Dhaka, Bangladesh",
-  avatarUrl: "/images/avatar.jpg",
-  resumeUrl: "/resume.pdf",
+  name: "Shafikul Islam Marwan",
+  shortName: "Marwan",
+  handle: "Marwanthe0",
+  role: "CSE Undergrad · Software & ML Engineer",
+  university: "Jashore University of Science and Technology",
+  universityShort: "JUST",
+  cgpa: "3.67 / 4.00",
+  bio: "Computer Science and Engineering undergraduate at JUST building clean-architecture backend systems, applied machine learning pipelines, and cross-platform developer tools. Solved 3,000+ algorithmic problems across competitive programming platforms.",
+  shortBio:
+    "CSE Undergrad @ JUST building backend systems, ML apps, and solving algorithmic problems.",
+  email: "marwanthe0@gmail.com",
+  location: "Sylhet, Bangladesh",
+  avatarUrl: "https://avatars.githubusercontent.com/u/185771293?v=4",
+  availability: "Open to SWE, ML & Backend roles",
+  focus: ["Software Engineering", "Machine Learning", "Competitive Programming"],
+  currentlyLearning: ["System Design", "ASP.NET Core", "Advanced DSA"],
+  quote:
+    "Solving 3000+ problems taught me that every hard problem becomes easy once you break it down.",
   socials: [
     {
       platform: "GitHub",
-      url: "https://github.com/marwan",
+      url: "https://github.com/Marwanthe0",
       label: "GitHub Profile",
+      handle: "Marwanthe0",
     },
     {
       platform: "LinkedIn",
-      url: "https://linkedin.com/in/marwan",
+      url: "https://www.linkedin.com/in/marwanahmed27/",
       label: "LinkedIn Profile",
+      handle: "marwanahmed27",
     },
     {
-      platform: "Twitter",
-      url: "https://twitter.com/marwan",
-      label: "Twitter Profile",
+      platform: "Codeforces",
+      url: "https://codeforces.com/profile/TheHackerBd",
+      label: "Codeforces Profile",
+      handle: "TheHackerBd",
+    },
+    {
+      platform: "LeetCode",
+      url: "https://leetcode.com/u/marwanthe0",
+      label: "LeetCode Profile",
+      handle: "marwanthe0",
+    },
+    {
+      platform: "CodeChef",
+      url: "https://www.codechef.com/users/marwanthe0",
+      label: "CodeChef Profile",
+      handle: "marwanthe0",
     },
   ],
-  stats: {
-    yearsOfExperience: 4,
-    projectsCompleted: 18,
-    openSourceContributions: 24,
+  metrics: {
+    problemsSolved: "3,000+",
+    leetcodePeak: "1739",
+    leetcodePercentile: "Top 11.52%",
+    codeforcesPeak: "1497",
+    publicRepos: 23,
   },
 };

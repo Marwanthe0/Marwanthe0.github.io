@@ -16,8 +16,8 @@ export function AvatarImage() {
     .toUpperCase();
 
   return (
-    <div className="relative size-20 overflow-hidden rounded-xl border border-border bg-muted sm:size-24">
-      {/* Initials layer — always present, hidden by image on success */}
+    <div className="relative size-20 overflow-hidden rounded-lg border border-border bg-muted sm:size-24">
+      {/* Initials layer - always present, hidden by image on success */}
       <span className="absolute inset-0 flex items-center justify-center font-mono text-xl font-semibold text-muted-foreground select-none">
         {initials}
       </span>
@@ -30,7 +30,7 @@ export function AvatarImage() {
           fill
           className="object-cover"
           sizes="96px"
-          priority
+          loading="eager"
           onError={() => setImgError(true)}
         />
       )}

@@ -2,13 +2,16 @@
 
 import * as React from "react";
 
+const emptySubscribe = () => () => {};
+
 /**
- * Returns a stable boolean that is `false` on the server and flips to
- * `true` after the first client-side paint. Use this to avoid hydration
- * mismatch when rendering theme-dependent or browser-only content.
+ * Returns a stable boolean that is `false` during SSR/hydration and `true`
+ * on the client without triggering a cascading render in an effect.
  */
 export function useMounted() {
-  const [mounted, setMounted] = React.useState(false);
-  React.useEffect(() => setMounted(true), []);
-  return mounted;
+  return React.useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
 }

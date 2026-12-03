@@ -3,11 +3,12 @@
 import * as React from "react";
 import { useActionState } from "react";
 import { toast } from "sonner";
-import { Check, Copy, Mail, Send, Loader2 } from "lucide-react";
+import { Check, Copy, Mail, Send, Loader2, ArrowUpRight } from "lucide-react";
 import { personalInfo } from "@/data/personal";
 import { SectionHeader } from "@/components/shared/section-header";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import {
   sendContactMessage,
@@ -25,10 +26,9 @@ export function Contact() {
     initialState
   );
 
-  // Show toast on status change
   React.useEffect(() => {
     if (state.status === "success") {
-      toast.success("Message sent!", { description: state.message });
+      toast.success("Message sent", { description: state.message });
       formRef.current?.reset();
     } else if (state.status === "error" && !state.fieldErrors) {
       toast.error("Failed to send", { description: state.message });
@@ -46,6 +46,18 @@ export function Contact() {
     }
   };
 
+  const handleTextareaKeyDown = (
+    e: React.KeyboardEvent<HTMLTextAreaElement>
+  ) => {
+    if (
+      (e.ctrlKey || e.metaKey) &&
+      (e.key === "Enter" || e.key === "NumpadEnter")
+    ) {
+      e.preventDefault();
+      e.currentTarget.form?.requestSubmit();
+    }
+  };
+
   const fieldErrors =
     state.status === "error" ? state.fieldErrors ?? {} : {};
 
@@ -54,54 +66,77 @@ export function Contact() {
       <div className="flex flex-col gap-6">
         <SectionHeader
           title="Contact"
-          description="Get in touch for contract work, full-time roles, or technical collaboration."
+          description="Open to Software Engineering, ML Engineering, and Backend roles."
         />
 
         <div className="flex flex-col gap-6">
-          {/* Email copy bar */}
-          <div className="flex items-center justify-between rounded-lg border border-border bg-card p-3">
-            <div className="flex items-center gap-2 overflow-hidden">
-              <Mail className="size-4 shrink-0 text-muted-foreground" strokeWidth={1.5} />
+          {/* Email quick-copy and mailto bar */}
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border bg-card p-3">
+            <div className="flex min-w-0 items-center gap-2">
+              <Mail
+                className="size-4 shrink-0 text-muted-foreground"
+                strokeWidth={1.5}
+              />
               <span className="truncate font-mono text-xs text-foreground">
                 {personalInfo.email}
               </span>
             </div>
-            <Button
-              variant="ghost"
-              size="xs"
-              onClick={copyEmail}
-              className="shrink-0 gap-1.5 text-xs text-muted-foreground hover:text-foreground"
-              aria-label="Copy email address"
-            >
-              {copied ? (
-                <>
-                  <Check className="size-3.5 text-emerald-500" strokeWidth={1.5} />
-                  Copied
-                </>
-              ) : (
-                <>
-                  <Copy className="size-3.5" strokeWidth={1.5} />
-                  Copy
-                </>
-              )}
-            </Button>
+
+            <div className="flex items-center gap-1">
+              <Button
+                type="button"
+                variant="ghost"
+                size="xs"
+                onClick={copyEmail}
+                className="gap-1.5 text-xs text-muted-foreground hover:text-foreground"
+                aria-label="Copy email address"
+              >
+                {copied ? (
+                  <>
+                    <Check className="size-3.5 text-emerald-500" strokeWidth={1.5} />
+                    Copied
+                  </>
+                ) : (
+                  <>
+                    <Copy className="size-3.5" strokeWidth={1.5} />
+                    Copy
+                  </>
+                )}
+              </Button>
+
+              <a
+                href={`mailto:${personalInfo.email}`}
+                className="inline-flex"
+                aria-label="Send email directly"
+              >
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="xs"
+                  className="gap-1 text-xs"
+                >
+                  Email
+                  <ArrowUpRight className="size-3" strokeWidth={1.5} />
+                </Button>
+              </a>
+            </div>
           </div>
 
           {/* Form */}
           <form ref={formRef} action={formAction} className="flex flex-col gap-3">
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               {/* Name */}
-              <div className="flex flex-col gap-1">
-                <label htmlFor="name" className="text-xs font-medium text-foreground">
+              <div className="flex flex-col gap-1.5">
+                <Label htmlFor="name" className="text-xs font-medium text-foreground">
                   Name
-                </label>
+                </Label>
                 <Input
                   id="name"
                   name="name"
                   placeholder="Your name"
                   autoComplete="name"
                   aria-invalid={!!fieldErrors.name}
-                  className="h-8 text-xs"
+                  className="h-8 rounded-md text-xs"
                 />
                 {fieldErrors.name && (
                   <span className="text-[11px] text-destructive" role="alert">
@@ -111,10 +146,10 @@ export function Contact() {
               </div>
 
               {/* Email */}
-              <div className="flex flex-col gap-1">
-                <label htmlFor="email" className="text-xs font-medium text-foreground">
+              <div className="flex flex-col gap-1.5">
+                <Label htmlFor="email" className="text-xs font-medium text-foreground">
                   Email
-                </label>
+                </Label>
                 <Input
                   id="email"
                   name="email"
@@ -122,7 +157,7 @@ export function Contact() {
                   placeholder="name@example.com"
                   autoComplete="email"
                   aria-invalid={!!fieldErrors.email}
-                  className="h-8 text-xs"
+                  className="h-8 rounded-md text-xs"
                 />
                 {fieldErrors.email && (
                   <span className="text-[11px] text-destructive" role="alert">
@@ -133,17 +168,18 @@ export function Contact() {
             </div>
 
             {/* Message */}
-            <div className="flex flex-col gap-1">
-              <label htmlFor="message" className="text-xs font-medium text-foreground">
+            <div className="flex flex-col gap-1.5">
+              <Label htmlFor="message" className="text-xs font-medium text-foreground">
                 Message
-              </label>
+              </Label>
               <Textarea
                 id="message"
                 name="message"
                 rows={4}
-                placeholder="What are you working on?"
+                placeholder="Tell me about the role or project (Ctrl/Cmd + Enter to send)"
                 aria-invalid={!!fieldErrors.message}
-                className="resize-none text-xs"
+                onKeyDown={handleTextareaKeyDown}
+                className="resize-none rounded-md text-xs"
               />
               {fieldErrors.message && (
                 <span className="text-[11px] text-destructive" role="alert">
@@ -154,11 +190,9 @@ export function Contact() {
 
             {/* Success banner */}
             {state.status === "success" && (
-              <div className="flex items-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 dark:border-emerald-900 dark:bg-emerald-950/40">
-                <Check className="size-3.5 shrink-0 text-emerald-600" strokeWidth={1.5} />
-                <p className="text-xs text-emerald-700 dark:text-emerald-400">
-                  {state.message}
-                </p>
+              <div className="flex items-center gap-2 rounded-lg border border-border bg-muted/40 px-3 py-2">
+                <Check className="size-3.5 shrink-0 text-emerald-500" strokeWidth={1.5} />
+                <p className="text-xs text-foreground">{state.message}</p>
               </div>
             )}
 
@@ -166,7 +200,7 @@ export function Contact() {
               type="submit"
               disabled={isPending}
               size="xs"
-              className="mt-1 gap-1.5 self-start text-xs"
+              className="mt-1 gap-1.5 self-start rounded-md text-xs"
             >
               {isPending ? (
                 <>
