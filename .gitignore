@@ -22,7 +22,17 @@
 
 # misc
 .DS_Store
+Thumbs.db
+Desktop.ini
 *.pem
+*.log
+
+# IDE and local tooling
+.cph/
+.vscode/
+.idea/
+.eslintcache
+.turbo/
 
 # debug
 npm-debug.log*
