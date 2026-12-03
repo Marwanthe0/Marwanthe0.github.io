@@ -37,6 +37,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
+    url: "https://marwanthe0.github.io",
     title: `${personalInfo.name} - Software & ML Engineer`,
     description: personalInfo.shortBio,
     siteName: personalInfo.name,

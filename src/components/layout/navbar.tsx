@@ -61,16 +61,16 @@ export function Navbar() {
         scrolled ? "border-b border-border" : "border-b border-border/50"
       }`}
     >
-      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Brand */}
         <Link
           href="/"
           className="group flex cursor-pointer items-center gap-2.5 text-sm font-medium tracking-tight text-foreground transition-colors"
         >
-          <span className="flex size-7 items-center justify-center rounded-md border border-border bg-card text-foreground transition-colors group-hover:border-foreground/30">
-            <Terminal className="size-3.5" strokeWidth={1.5} />
+          <span className="flex size-8 items-center justify-center rounded-md border border-border bg-card text-foreground transition-colors group-hover:border-foreground/30">
+            <Terminal className="size-4" strokeWidth={1.5} />
           </span>
-          <span className="font-mono text-xs text-muted-foreground transition-colors group-hover:text-foreground">
+          <span className="font-mono text-sm text-muted-foreground transition-colors group-hover:text-foreground">
             @{personalInfo.handle}
           </span>
         </Link>
@@ -84,7 +84,7 @@ export function Navbar() {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "cursor-pointer rounded-md px-3 py-1.5 text-xs font-medium transition-colors",
+                  "cursor-pointer rounded-md px-3 py-1.5 text-sm font-medium transition-colors",
                   isActive
                     ? "bg-muted text-foreground"
                     : "text-muted-foreground hover:bg-muted/60 hover:text-foreground"
@@ -104,13 +104,13 @@ export function Navbar() {
               target="_blank"
               rel="noopener noreferrer"
               className={cn(
-                buttonVariants({ variant: "outline", size: "xs" }),
-                "hidden gap-1.5 text-xs sm:inline-flex"
+                buttonVariants({ variant: "outline", size: "sm" }),
+                "hidden gap-1.5 text-sm sm:inline-flex"
               )}
             >
-              <GithubIcon className="size-3" />
+              <GithubIcon className="size-3.5" />
               GitHub
-              <ArrowUpRight className="size-3 text-muted-foreground" strokeWidth={1.5} />
+              <ArrowUpRight className="size-3.5 text-muted-foreground" strokeWidth={1.5} />
             </a>
           )}
 
@@ -123,22 +123,22 @@ export function Navbar() {
                 render={
                   <Button
                     variant="ghost"
-                    size="icon-sm"
+                    size="icon"
                     className="text-muted-foreground hover:text-foreground"
                     aria-label="Open navigation menu"
                   />
                 }
               >
-                <Menu className="size-4" strokeWidth={1.5} />
+                <Menu className="size-5" strokeWidth={1.5} />
               </SheetTrigger>
-              <SheetContent side="right" className="w-[272px] p-6">
+              <SheetContent side="right" className="w-[280px] p-6">
                 <SheetHeader className="p-0 text-left">
-                  <SheetTitle className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
+                  <SheetTitle className="font-mono text-sm uppercase tracking-wider text-muted-foreground">
                     @{personalInfo.handle}
                   </SheetTitle>
                 </SheetHeader>
 
-                <nav className="mt-6 flex flex-col gap-1" aria-label="Mobile navigation">
+                <nav className="mt-6 flex flex-col gap-1.5" aria-label="Mobile navigation">
                   {NAV_ITEMS.map((item) => (
                     <SheetClose
                       key={item.href}
@@ -146,12 +146,12 @@ export function Navbar() {
                       render={
                         <Link
                           href={item.href}
-                          className="flex cursor-pointer items-center justify-between rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                          className="flex cursor-pointer items-center justify-between rounded-md px-3 py-2.5 text-base font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
                         />
                       }
                     >
                       {item.label}
-                      <ArrowUpRight className="size-3.5 opacity-50" strokeWidth={1.5} />
+                      <ArrowUpRight className="size-4 opacity-50" strokeWidth={1.5} />
                     </SheetClose>
                   ))}
                 </nav>
@@ -163,13 +163,13 @@ export function Navbar() {
                       target="_blank"
                       rel="noopener noreferrer"
                       className={cn(
-                        buttonVariants({ variant: "outline", size: "sm" }),
-                        "w-full justify-center gap-1.5 text-xs"
+                        buttonVariants({ variant: "outline", size: "default" }),
+                        "w-full justify-center gap-2 text-sm"
                       )}
                     >
-                      <GithubIcon className="size-3.5" />
+                      <GithubIcon className="size-4" />
                       GitHub Profile
-                      <ArrowUpRight className="size-3.5 text-muted-foreground" strokeWidth={1.5} />
+                      <ArrowUpRight className="size-4 text-muted-foreground" strokeWidth={1.5} />
                     </a>
                   </div>
                 )}

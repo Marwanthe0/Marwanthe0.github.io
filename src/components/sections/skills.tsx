@@ -46,23 +46,23 @@ export function Skills() {
               >
                 <div className="flex items-center justify-between gap-2 border-b border-border/70 pb-3">
                   <div className="flex items-center gap-2">
-                    <span className="flex size-6 items-center justify-center rounded-md border border-border bg-muted/50 text-foreground">
-                      <Icon className="size-3.5" strokeWidth={1.5} />
+                    <span className="flex size-7 items-center justify-center rounded-md border border-border bg-muted/50 text-foreground">
+                      <Icon className="size-4" strokeWidth={1.5} />
                     </span>
-                    <span className="font-mono text-xs font-medium text-foreground">
+                    <span className="font-mono text-sm font-medium text-foreground">
                       {meta.label}
                     </span>
                   </div>
-                  <span className="font-mono text-[11px] tabular-nums text-muted-foreground">
+                  <span className="font-mono text-xs tabular-nums text-muted-foreground">
                     {items.length}
                   </span>
                 </div>
 
-                <div className="flex flex-wrap gap-1.5">
+                <div className="flex flex-wrap gap-2">
                   {items.map((skill) => (
                     <span
                       key={skill.name}
-                      className="inline-flex items-center rounded-md border border-border/80 bg-muted/40 px-2.5 py-1 font-mono text-xs text-foreground transition-colors hover:border-foreground/30 hover:bg-muted"
+                      className="inline-flex items-center rounded-md border border-border/80 bg-muted/40 px-2.5 py-1 font-mono text-xs text-foreground transition-colors hover:border-foreground/30 hover:bg-muted sm:text-sm"
                     >
                       {skill.name}
                     </span>

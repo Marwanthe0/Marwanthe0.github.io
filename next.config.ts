@@ -1,11 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  cacheComponents: true,
-  partialPrefetching: true,
+  output: "export",
 
-  // Allow next/image to serve external images
+  // Disable server-side image optimization for static GitHub Pages hosting
   images: {
+    unoptimized: true,
     remotePatterns: [
       {
         protocol: "https",
@@ -15,12 +15,7 @@ const nextConfig: NextConfig = {
         protocol: "https",
         hostname: "github.com",
       },
-      {
-        protocol: "https",
-        hostname: "pbs.twimg.com",
-      },
     ],
-    // Local images in /public are served without remotePatterns
   },
 
   turbopack: {
