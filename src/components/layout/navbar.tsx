@@ -2,11 +2,11 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { Menu, ArrowUpRight, Terminal } from "lucide-react";
+import { Menu, ArrowUpRight } from "lucide-react";
 import { personalInfo } from "@/data/personal";
 import { useScrollY } from "@/hooks/use-scroll-y";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
-import { GithubIcon } from "@/components/shared/icons";
+import { BrandLogo, GithubIcon } from "@/components/shared/icons";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { cn } from "cn";
 import {
@@ -65,18 +65,16 @@ export function Navbar() {
         {/* Brand */}
         <Link
           href="/"
-          className="group flex cursor-pointer items-center gap-2.5 text-sm font-medium tracking-tight text-foreground transition-colors"
+          className="group flex min-w-0 cursor-pointer items-center gap-3 text-foreground transition-colors"
         >
-          <span className="flex size-8 items-center justify-center rounded-md border border-border bg-card text-foreground transition-colors group-hover:border-foreground/30">
-            <Terminal className="size-4" strokeWidth={1.5} />
-          </span>
-          <span className="font-mono text-sm text-muted-foreground transition-colors group-hover:text-foreground">
-            @{personalInfo.handle}
+          <BrandLogo className="size-9 shrink-0 transition-transform duration-150 group-hover:scale-[1.03]" />
+          <span className="truncate text-base font-semibold tracking-tight text-foreground sm:text-lg">
+            {personalInfo.name}
           </span>
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden items-center gap-1 md:flex" aria-label="Main navigation">
+        <nav className="hidden items-center gap-1 lg:flex" aria-label="Main navigation">
           {NAV_ITEMS.map((item) => {
             const isActive = activeId === item.id;
             return (
@@ -117,7 +115,7 @@ export function Navbar() {
           <ThemeToggle />
 
           {/* Mobile Sheet Drawer */}
-          <div className="md:hidden">
+          <div className="lg:hidden">
             <Sheet>
               <SheetTrigger
                 render={
@@ -133,8 +131,9 @@ export function Navbar() {
               </SheetTrigger>
               <SheetContent side="right" className="w-[280px] p-6">
                 <SheetHeader className="p-0 text-left">
-                  <SheetTitle className="font-mono text-sm uppercase tracking-wider text-muted-foreground">
-                    @{personalInfo.handle}
+                  <SheetTitle className="flex items-center gap-2.5 text-base font-semibold tracking-tight text-foreground">
+                    <BrandLogo className="size-7 shrink-0" />
+                    <span>{personalInfo.name}</span>
                   </SheetTitle>
                 </SheetHeader>
 
