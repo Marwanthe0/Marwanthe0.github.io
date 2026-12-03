@@ -7,8 +7,8 @@
 
 ## Design Philosophy
 
-Target aesthetic: Minimalist, editorial engineering portfolio inspired by Linear, Vercel, Rauno Freiberg, and Paco Coursey.
-Centered (`max-w-3xl`), flat surfaces, subtle 1px borders, crisp typography, generous whitespace. No decorative noise, no AI marketing slop.
+Target aesthetic: Minimalist, editorial engineering portfolio inspired by Linear, Vercel, Raycast, Rauno Freiberg, and Paco Coursey.
+Responsive Bento layout (`max-w-6xl`), flat layered surfaces, subtle 1px borders, crisp typography, structured whitespace. No decorative noise, no AI marketing slop.
 
 ---
 
@@ -32,7 +32,7 @@ Centered (`max-w-3xl`), flat surfaces, subtle 1px borders, crisp typography, gen
 - ❌ Purple or blue gradient backgrounds.
 - ❌ Glassmorphism / neon glow borders.
 - ❌ Generic spinners (use Skeleton loaders instead).
-- ❌ Wide stretched SaaS marketing containers (`max-w-6xl` banned; use centered `max-w-3xl`).
+- ❌ Wide stretched SaaS marketing hero fluff (use structured `max-w-6xl` engineering Bento grid with crisp density).
 
 ---
 

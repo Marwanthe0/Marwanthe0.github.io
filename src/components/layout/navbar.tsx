@@ -7,7 +7,8 @@ import { personalInfo } from "@/data/personal";
 import { useScrollY } from "@/hooks/use-scroll-y";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { GithubIcon } from "@/components/shared/icons";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { cn } from "cn";
 import {
   Sheet,
   SheetTrigger,
@@ -18,31 +19,55 @@ import {
 } from "@/components/ui/sheet";
 
 const NAV_ITEMS = [
-  { label: "About", href: "#about" },
-  { label: "Projects", href: "#projects" },
-  { label: "Competitive", href: "#competitive" },
-  { label: "Skills", href: "#skills" },
-  { label: "Contact", href: "#contact" },
+  { label: "About", href: "#about", id: "about" },
+  { label: "Projects", href: "#projects", id: "projects" },
+  { label: "Competitive", href: "#competitive", id: "competitive" },
+  { label: "Skills", href: "#skills", id: "skills" },
+  { label: "Contact", href: "#contact", id: "contact" },
 ];
 
 export function Navbar() {
   const scrollY = useScrollY();
   const scrolled = scrollY > 12;
+  const [activeId, setActiveId] = React.useState<string>("");
   const githubSocial = personalInfo.socials.find((s) => s.platform === "GitHub");
+
+  React.useEffect(() => {
+    const sections = NAV_ITEMS.map((item) => document.getElementById(item.id)).filter(
+      Boolean
+    ) as HTMLElement[];
+
+    if (sections.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible[0]?.target.id) {
+          setActiveId(visible[0].target.id);
+        }
+      },
+      { rootMargin: "-20% 0px -65% 0px", threshold: 0 }
+    );
+
+    sections.forEach((sec) => observer.observe(sec));
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <header
       className={`sticky top-0 z-40 w-full bg-background transition-colors duration-150 ${
-        scrolled ? "border-b border-border" : "border-b border-transparent"
+        scrolled ? "border-b border-border" : "border-b border-border/50"
       }`}
     >
-      <div className="mx-auto flex h-14 max-w-3xl items-center justify-between px-4 sm:px-6">
+      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Brand */}
         <Link
           href="/"
-          className="group flex items-center gap-2 text-sm font-medium tracking-tight text-foreground transition-colors"
+          className="group flex cursor-pointer items-center gap-2.5 text-sm font-medium tracking-tight text-foreground transition-colors"
         >
-          <span className="flex size-6 items-center justify-center rounded-md border border-border bg-muted/50 text-foreground">
+          <span className="flex size-7 items-center justify-center rounded-md border border-border bg-card text-foreground transition-colors group-hover:border-foreground/30">
             <Terminal className="size-3.5" strokeWidth={1.5} />
           </span>
           <span className="font-mono text-xs text-muted-foreground transition-colors group-hover:text-foreground">
@@ -51,39 +76,48 @@ export function Navbar() {
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden items-center gap-1 sm:flex" aria-label="Main navigation">
-          {NAV_ITEMS.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="rounded-md px-2.5 py-1 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-            >
-              {item.label}
-            </Link>
-          ))}
+        <nav className="hidden items-center gap-1 md:flex" aria-label="Main navigation">
+          {NAV_ITEMS.map((item) => {
+            const isActive = activeId === item.id;
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={cn(
+                  "cursor-pointer rounded-md px-3 py-1.5 text-xs font-medium transition-colors",
+                  isActive
+                    ? "bg-muted text-foreground"
+                    : "text-muted-foreground hover:bg-muted/60 hover:text-foreground"
+                )}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
         </nav>
 
         {/* Right Controls */}
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-2">
           {githubSocial && (
             <a
               href={githubSocial.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden sm:inline-flex"
+              className={cn(
+                buttonVariants({ variant: "outline", size: "xs" }),
+                "hidden gap-1.5 text-xs sm:inline-flex"
+              )}
             >
-              <Button variant="outline" size="xs" className="gap-1.5 text-xs">
-                <GithubIcon className="size-3" />
-                GitHub
-                <ArrowUpRight className="size-3 text-muted-foreground" strokeWidth={1.5} />
-              </Button>
+              <GithubIcon className="size-3" />
+              GitHub
+              <ArrowUpRight className="size-3 text-muted-foreground" strokeWidth={1.5} />
             </a>
           )}
 
           <ThemeToggle />
 
           {/* Mobile Sheet Drawer */}
-          <div className="sm:hidden">
+          <div className="md:hidden">
             <Sheet>
               <SheetTrigger
                 render={
@@ -108,10 +142,11 @@ export function Navbar() {
                   {NAV_ITEMS.map((item) => (
                     <SheetClose
                       key={item.href}
+                      nativeButton={false}
                       render={
                         <Link
                           href={item.href}
-                          className="flex items-center justify-between rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                          className="flex cursor-pointer items-center justify-between rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
                         />
                       }
                     >
@@ -127,13 +162,14 @@ export function Navbar() {
                       href={githubSocial.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="block w-full"
+                      className={cn(
+                        buttonVariants({ variant: "outline", size: "sm" }),
+                        "w-full justify-center gap-1.5 text-xs"
+                      )}
                     >
-                      <Button variant="outline" size="sm" className="w-full justify-center gap-1.5 text-xs">
-                        <GithubIcon className="size-3.5" />
-                        GitHub Profile
-                        <ArrowUpRight className="size-3.5 text-muted-foreground" strokeWidth={1.5} />
-                      </Button>
+                      <GithubIcon className="size-3.5" />
+                      GitHub Profile
+                      <ArrowUpRight className="size-3.5 text-muted-foreground" strokeWidth={1.5} />
                     </a>
                   </div>
                 )}

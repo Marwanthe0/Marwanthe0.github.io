@@ -2,7 +2,7 @@
 
 @layer base {
   :root {
-    --background: hsl(0 0% 100%);
+    --background: hsl(0 0% 98%);
     --foreground: hsl(240 10% 3.9%);
     --card: hsl(0 0% 100%);
     --card-foreground: hsl(240 10% 3.9%);
@@ -12,14 +12,14 @@
     --primary-foreground: hsl(0 0% 98%);
     --secondary: hsl(240 4.8% 95.9%);
     --secondary-foreground: hsl(240 5.9% 10%);
-    --muted: hsl(240 4.8% 95.9%);
-    --muted-foreground: hsl(240 3.8% 46.1%);
-    --accent: hsl(240 4.8% 95.9%);
+    --muted: hsl(240 4.8% 95%);
+    --muted-foreground: hsl(240 3.8% 42%);
+    --accent: hsl(240 4.8% 94%);
     --accent-foreground: hsl(240 5.9% 10%);
     --destructive: hsl(0 84.2% 60.2%);
     --destructive-foreground: hsl(0 0% 98%);
-    --border: hsl(240 5.9% 90%);
-    --input: hsl(240 5.9% 90%);
+    --border: hsl(240 5.9% 88%);
+    --input: hsl(240 5.9% 88%);
     --ring: hsl(240 5.9% 10%);
     --radius: 0.5rem;
   }
@@ -27,23 +27,30 @@
   .dark {
     --background: hsl(240 10% 3.9%);
     --foreground: hsl(0 0% 98%);
-    --card: hsl(240 10% 3.9%);
+    --card: hsl(240 6% 7%);
     --card-foreground: hsl(0 0% 98%);
-    --popover: hsl(240 10% 3.9%);
+    --popover: hsl(240 6% 9%);
     --popover-foreground: hsl(0 0% 98%);
     --primary: hsl(0 0% 98%);
     --primary-foreground: hsl(240 5.9% 10%);
-    --secondary: hsl(240 3.7% 15.9%);
+    --secondary: hsl(240 4.5% 13%);
     --secondary-foreground: hsl(0 0% 98%);
-    --muted: hsl(240 3.7% 15.9%);
+    --muted: hsl(240 4.5% 12%);
     --muted-foreground: hsl(240 5% 64.9%);
-    --accent: hsl(240 3.7% 15.9%);
+    --accent: hsl(240 4.5% 14%);
     --accent-foreground: hsl(0 0% 98%);
     --destructive: hsl(0 62.8% 30.6%);
     --destructive-foreground: hsl(0 0% 98%);
-    --border: hsl(240 3.7% 15.9%);
-    --input: hsl(240 3.7% 15.9%);
+    --border: hsl(240 4% 17%);
+    --input: hsl(240 4% 18%);
     --ring: hsl(240 4.9% 83.9%);
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"]:not([aria-disabled="true"]),
+  summary {
+    cursor: pointer;
   }
 }
 
@@ -77,6 +84,14 @@
   --radius-sm: calc(var(--radius) - 4px);
 }
 
+/* Subtle architectural grid for hero framing */
+.bg-architectural-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--border) 45%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--border) 45%, transparent) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
 /* Custom Clean Scrollbar */
 ::-webkit-scrollbar {
   width: 5px;
@@ -98,5 +113,5 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 4rem;
+  scroll-padding-top: 4.5rem;
 }

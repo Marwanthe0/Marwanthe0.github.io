@@ -2,18 +2,18 @@
 
 import * as React from "react";
 
+function subscribeScroll(callback: () => void) {
+  window.addEventListener("scroll", callback, { passive: true });
+  return () => window.removeEventListener("scroll", callback);
+}
+
 /**
- * Tracks window scroll position (Y offset).
- * Returns 0 on the server and during first hydration.
+ * Tracks window scroll position (Y offset) without hydration mismatch.
  */
 export function useScrollY() {
-  const [scrollY, setScrollY] = React.useState(0);
-
-  React.useEffect(() => {
-    const onScroll = () => setScrollY(window.scrollY);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  return scrollY;
+  return React.useSyncExternalStore(
+    subscribeScroll,
+    () => window.scrollY,
+    () => 0
+  );
 }

@@ -34,8 +34,8 @@ export function Footer() {
   };
 
   return (
-    <footer className="w-full border-t border-border/70 py-8 text-xs text-muted-foreground">
-      <div className="mx-auto flex max-w-3xl flex-col items-center justify-between gap-4 px-4 sm:flex-row sm:px-6">
+    <footer className="w-full border-t border-border/80 py-8 text-xs text-muted-foreground">
+      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 sm:flex-row sm:px-6 lg:px-8">
         <p className="font-mono text-muted-foreground">
           {personalInfo.name}{" "}
           <span className="tabular-nums">© {CURRENT_YEAR}</span>
@@ -51,7 +51,7 @@ export function Footer() {
                   href={social.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex size-7 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                  className="inline-flex size-7 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
                   aria-label={social.label}
                   title={social.platform}
                 >
@@ -60,7 +60,7 @@ export function Footer() {
               ))}
             <a
               href={`mailto:${personalInfo.email}`}
-              className="inline-flex size-7 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+              className="inline-flex size-7 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
               aria-label="Send email"
               title="Email"
             >
@@ -71,6 +71,7 @@ export function Footer() {
           <div className="h-3.5 w-px bg-border" />
 
           <Button
+            type="button"
             variant="ghost"
             size="icon-xs"
             onClick={scrollToTop}

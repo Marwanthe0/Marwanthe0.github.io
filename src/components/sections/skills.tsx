@@ -1,13 +1,17 @@
 import * as React from "react";
+import { Cpu, Layers, Terminal, Wrench } from "lucide-react";
 import { skillsByCategory } from "@/data/skills";
 import type { SkillCategory } from "@/types";
 import { SectionHeader } from "@/components/shared/section-header";
 
-const CATEGORY_LABELS: Record<SkillCategory, string> = {
-  languages: "Languages",
-  "backend-web": "Backend & Web",
-  "ml-data": "Machine Learning & Data Science",
-  tools: "Tooling & Testing",
+const CATEGORY_META: Record<
+  SkillCategory,
+  { label: string; icon: React.ComponentType<React.SVGProps<SVGSVGElement>> }
+> = {
+  languages: { label: "Languages", icon: Terminal },
+  "backend-web": { label: "Backend & Web", icon: Layers },
+  "ml-data": { label: "ML & Data Science", icon: Cpu },
+  tools: { label: "Tooling & Testing", icon: Wrench },
 };
 
 const CATEGORY_ORDER: SkillCategory[] = [
@@ -21,24 +25,38 @@ export function Skills() {
   const orderedCategories = CATEGORY_ORDER.filter((cat) => skillsByCategory[cat]);
 
   return (
-    <section id="skills" className="w-full border-b border-border/70 py-12 sm:py-16">
-      <div className="flex flex-col gap-6">
+    <section id="skills" className="w-full border-b border-border/80 py-12 sm:py-16">
+      <div className="flex flex-col gap-8">
         <SectionHeader
+          index="04"
           title="Tech Stack"
-          description="Languages, frameworks, ML libraries, and engineering tools."
+          description="Languages, backend frameworks, machine learning libraries, and developer tools."
         />
 
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {orderedCategories.map((category) => {
             const items = skillsByCategory[category];
+            const meta = CATEGORY_META[category];
+            const Icon = meta.icon;
+
             return (
               <div
                 key={category}
-                className="flex flex-col gap-3 rounded-lg border border-border bg-card p-4"
+                className="flex flex-col gap-4 rounded-lg border border-border bg-card p-5 transition-colors hover:border-foreground/25"
               >
-                <span className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
-                  {CATEGORY_LABELS[category]}
-                </span>
+                <div className="flex items-center justify-between gap-2 border-b border-border/70 pb-3">
+                  <div className="flex items-center gap-2">
+                    <span className="flex size-6 items-center justify-center rounded-md border border-border bg-muted/50 text-foreground">
+                      <Icon className="size-3.5" strokeWidth={1.5} />
+                    </span>
+                    <span className="font-mono text-xs font-medium text-foreground">
+                      {meta.label}
+                    </span>
+                  </div>
+                  <span className="font-mono text-[11px] tabular-nums text-muted-foreground">
+                    {items.length}
+                  </span>
+                </div>
 
                 <div className="flex flex-wrap gap-1.5">
                   {items.map((skill) => (

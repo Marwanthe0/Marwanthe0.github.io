@@ -1,24 +1,21 @@
 # DESIGN.md - Developer Portfolio Specification
 
 ## 1. Visual Reference & Aesthetic
-- Reference: Linear, Vercel, Rauno Freiberg, Paco Coursey, Lee Robinson.
+- Reference: Linear, Vercel, Raycast, Rauno Freiberg, Paco Coursey.
 - Owner: Shafikul Islam Marwan (`@Marwanthe0`), CSE Undergrad at JUST, Software & ML Engineer.
-- Format: Centered high-craft editorial portfolio (`max-w-3xl`), flat surfaces, subtle 1px borders (`border-border`), generous whitespace.
+- Format: Full-width Bento & editorial engineering layout (`max-w-6xl`), layered flat neutral surfaces, subtle 1px borders (`border-border`), structured multi-column desktop hierarchy.
 
 ## 2. Color System
 - Neutral scale: Zinc
-  - Background: `#ffffff` light / `#09090b` dark
-  - Card / Surface: `#ffffff` light / `#09090b` dark with subtle `bg-muted/40` contrast states
-  - Text: Zinc-950 light / Zinc-50 dark
-  - Muted text: Zinc-500 light / Zinc-400 dark
-  - Borders: Zinc-200 light / Zinc-800 dark
+  - Light: Canvas `#fafafa`, Card `#ffffff`, Muted `#f4f4f5`, Border `#e4e4e7`, Text `#09090b`
+  - Dark: Canvas `#09090b`, Card `#111114`, Popover `#151518`, Muted `#18181b`, Border `#27272a`, Text `#fafafa`
 - Semantic:
-  - Active / Availability / Completed: Emerald-500 (`bg-emerald-500`)
+  - Active / Availability / Completed: Emerald-500 (`bg-emerald-500`, `text-emerald-500`)
   - Error / Validation: Red-600 (`text-destructive`)
 - BANNED: Purple/blue gradients, neon glows, glassmorphism blur layers, heavy drop shadows (`> shadow-xs`).
 
 ## 3. Typography & Layout
-- Fonts: Geist Sans (prose & UI) + Geist Mono (dates, ratings, problem counts, code labels).
+- Fonts: Geist Sans (prose & UI) + Geist Mono (dates, ratings, problem counts, section indices, code labels).
 - Numbers/Dates/Ratings: Always `tabular-nums font-mono`.
 - Spacing & Radius: 4px/8px grid (`rounded-lg` cards/containers, `rounded-md` buttons/pills/badges).
 - BANNED: Em-dashes (`—`), emojis inside UI controls/navbars/headings/buttons, AI buzzwords.
