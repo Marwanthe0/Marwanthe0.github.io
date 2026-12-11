@@ -6,7 +6,8 @@ import { Menu, ArrowUpRight } from "lucide-react";
 import { personalInfo } from "@/data/personal";
 import { useScrollY } from "@/hooks/use-scroll-y";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
-import { BrandLogo, GithubIcon } from "@/components/shared/icons";
+import { AvatarImage } from "@/components/shared/avatar-image";
+import { GithubIcon } from "@/components/shared/icons";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { cn } from "cn";
 import {
@@ -67,7 +68,10 @@ export function Navbar() {
           href="/"
           className="group flex min-w-0 cursor-pointer items-center gap-3 text-foreground transition-colors"
         >
-          <BrandLogo className="size-9 shrink-0 transition-transform duration-150 group-hover:scale-[1.03]" />
+          <AvatarImage
+            className="size-9 shrink-0 rounded-lg transition-transform duration-150 group-hover:scale-[1.03]"
+            sizes="36px"
+          />
           <span className="truncate text-base font-semibold tracking-tight text-foreground sm:text-lg">
             {personalInfo.name}
           </span>
@@ -132,7 +136,7 @@ export function Navbar() {
               <SheetContent side="right" className="w-[280px] p-6">
                 <SheetHeader className="p-0 text-left">
                   <SheetTitle className="flex items-center gap-2.5 text-base font-semibold tracking-tight text-foreground">
-                    <BrandLogo className="size-7 shrink-0" />
+                    <AvatarImage className="size-7 shrink-0 rounded-md" sizes="28px" />
                     <span>{personalInfo.name}</span>
                   </SheetTitle>
                 </SheetHeader>

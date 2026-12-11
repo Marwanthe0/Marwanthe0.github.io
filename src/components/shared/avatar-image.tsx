@@ -40,7 +40,7 @@ export function AvatarImage({
           src={personalInfo.avatarUrl}
           alt={`${personalInfo.name} profile photo`}
           fill
-          className="object-cover"
+          className="object-cover object-top"
           sizes={sizes}
           loading="eager"
           onError={() => setImgError(true)}

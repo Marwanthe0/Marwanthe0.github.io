@@ -1,43 +1,5 @@
 import * as React from "react";
 
-export function BrandLogo({ className = "size-8", ...props }: React.SVGProps<SVGSVGElement>) {
-  return (
-    <svg
-      role="img"
-      aria-label="Marwan M logo"
-      viewBox="0 0 32 32"
-      fill="none"
-      className={className}
-      {...props}
-    >
-      <rect
-        x="0.75"
-        y="0.75"
-        width="30.5"
-        height="30.5"
-        rx="7.25"
-        className="fill-card stroke-border"
-        strokeWidth="1.5"
-      />
-      <path
-        d="M7.75 23.25V9.75L16 18.25L24.25 9.75V23.25"
-        stroke="currentColor"
-        strokeWidth="2.5"
-        strokeLinecap="square"
-        strokeLinejoin="miter"
-      />
-      <path
-        d="M12.6 14.75L16 18.25L19.4 14.75"
-        className="stroke-emerald-500"
-        strokeWidth="2.5"
-        strokeLinecap="square"
-        strokeLinejoin="miter"
-      />
-      <circle cx="16" cy="9.75" r="1.5" className="fill-emerald-500" />
-    </svg>
-  );
-}
-
 export function GithubIcon({ className = "size-4", ...props }: React.SVGProps<SVGSVGElement>) {
   return (
     <svg

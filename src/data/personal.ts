@@ -13,7 +13,7 @@ export const personalInfo: PersonalInfo = {
     "CSE Undergrad @ JUST building backend systems, ML apps, and solving algorithmic problems.",
   email: "marwanthe0@gmail.com",
   location: "Sylhet, Bangladesh",
-  avatarUrl: "https://avatars.githubusercontent.com/u/185771293?v=4",
+  avatarUrl: "/images/marwan.jpg",
   availability: "Open to SWE, ML & Backend roles",
   focus: ["Software Engineering", "Machine Learning", "Competitive Programming"],
   currentlyLearning: ["System Design", "ASP.NET Core", "Advanced DSA"],
