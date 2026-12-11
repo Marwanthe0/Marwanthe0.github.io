@@ -93,6 +93,7 @@ export interface PersonalInfo {
     leetcodePeak: string;
     leetcodePercentile: string;
     codeforcesPeak: string;
+    codeforcesRank: string;
     publicRepos: number;
   };
 }

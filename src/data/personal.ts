@@ -56,6 +56,7 @@ export const personalInfo: PersonalInfo = {
     leetcodePeak: "1739",
     leetcodePercentile: "Top 11.52%",
     codeforcesPeak: "1497",
+    codeforcesRank: "Specialist",
     publicRepos: 24,
   },
 };

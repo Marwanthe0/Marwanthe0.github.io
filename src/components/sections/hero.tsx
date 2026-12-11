@@ -237,7 +237,7 @@ export function Hero() {
                   {personalInfo.metrics.codeforcesPeak}
                 </span>
                 <span className="text-sm text-muted-foreground">
-                  Codeforces peak rating
+                  Codeforces ({personalInfo.metrics.codeforcesRank})
                 </span>
               </div>
               <div className="flex flex-col gap-1 p-4 sm:p-5">
