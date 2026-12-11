@@ -19,7 +19,7 @@ const FOCUS_PILLARS = [
   {
     icon: Code2,
     title: "Algorithms & Systems",
-    detail: "3,000+ competitive programming problems solved in C++17/20 across 7 platforms.",
+    detail: `${personalInfo.metrics.problemsSolved} competitive programming problems solved in C++17/20 across 7 platforms.`,
   },
 ];
 

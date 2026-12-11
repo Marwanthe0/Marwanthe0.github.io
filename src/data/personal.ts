@@ -8,7 +8,7 @@ export const personalInfo: PersonalInfo = {
   university: "Jashore University of Science and Technology",
   universityShort: "JUST",
   cgpa: "3.67 / 4.00",
-  bio: "Computer Science and Engineering undergraduate at JUST building clean-architecture backend systems, applied machine learning pipelines, and cross-platform developer tools. Solved 3,000+ algorithmic problems across competitive programming platforms.",
+  bio: "Computer Science and Engineering undergraduate at JUST building clean-architecture backend systems, applied machine learning pipelines, and cross-platform developer tools. Solved 3,300+ algorithmic problems across competitive programming platforms.",
   shortBio:
     "CSE Undergrad @ JUST building backend systems, ML apps, and solving algorithmic problems.",
   email: "marwanthe0@gmail.com",
@@ -18,7 +18,7 @@ export const personalInfo: PersonalInfo = {
   focus: ["Software Engineering", "Machine Learning", "Competitive Programming"],
   currentlyLearning: ["System Design", "ASP.NET Core", "Advanced DSA"],
   quote:
-    "Solving 3000+ problems taught me that every hard problem becomes easy once you break it down.",
+    "Solving 3,300+ problems taught me that every hard problem becomes easy once you break it down.",
   socials: [
     {
       platform: "GitHub",
@@ -52,10 +52,10 @@ export const personalInfo: PersonalInfo = {
     },
   ],
   metrics: {
-    problemsSolved: "3,000+",
+    problemsSolved: "3,300+",
     leetcodePeak: "1739",
     leetcodePercentile: "Top 11.52%",
     codeforcesPeak: "1497",
-    publicRepos: 23,
+    publicRepos: 24,
   },
 };

@@ -6,7 +6,7 @@ export const competitivePlatforms: CompetitivePlatform[] = [
     platform: "Codeforces",
     handle: "TheHackerBd",
     maxRating: "1497",
-    solved: "950+",
+    solved: "1,000+",
     url: "https://codeforces.com/profile/TheHackerBd",
   },
   {
@@ -30,7 +30,7 @@ export const competitivePlatforms: CompetitivePlatform[] = [
     id: "codechef",
     platform: "CodeChef",
     handle: "marwanthe0",
-    maxRating: "1678",
+    maxRating: "1683",
     solved: "350+",
     url: "https://www.codechef.com/users/marwanthe0",
   },
@@ -39,7 +39,7 @@ export const competitivePlatforms: CompetitivePlatform[] = [
     platform: "VJudge",
     handle: "Marwanthe0",
     maxRating: "-",
-    solved: "580+",
+    solved: "650+",
     url: "https://vjudge.net/user/Marwanthe0",
   },
   {

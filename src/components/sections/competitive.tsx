@@ -6,9 +6,9 @@ import { SectionHeader } from "@/components/shared/section-header";
 import { Badge } from "@/components/ui/badge";
 
 const PLATFORM_BREAKDOWN = [
-  { label: "Codeforces (2 accounts)", count: "1,750+", pct: 55 },
-  { label: "VJudge", count: "580+", pct: 18 },
-  { label: "CodeChef", count: "350+", pct: 11 },
+  { label: "Codeforces (2 accounts)", count: "1,800+", pct: 54 },
+  { label: "VJudge", count: "650+", pct: 20 },
+  { label: "CodeChef", count: "350+", pct: 10 },
   { label: "GeeksforGeeks", count: "220+", pct: 7 },
   { label: "LeetCode", count: "200+", pct: 6 },
   { label: "CSES", count: "100+", pct: 3 },
@@ -159,7 +159,7 @@ export function Competitive() {
                   <span>Volume Distribution</span>
                 </div>
                 <span className="font-mono text-sm font-medium tabular-nums text-foreground">
-                  3,000+
+                  {personalInfo.metrics.problemsSolved}
                 </span>
               </div>
 

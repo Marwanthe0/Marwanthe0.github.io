@@ -41,12 +41,12 @@ export const credentials: Credential[] = [
     category: "award",
   },
   {
-    id: "just-farewell-2026",
-    title: "JUST Farewell Programming Contest",
+    id: "just-ieee-cs-2026",
+    title: "IEEE Computer Society Programming Contest",
     organization: "Jashore University of Science and Technology",
     period: "2026",
-    metric: "Runner-Up",
-    detail: "2nd place finish representing competitive programming cohort at JUST.",
+    metric: "Champion",
+    detail: "1st place finish in the IEEE Computer Society Programming Contest at JUST.",
     category: "award",
   },
 ];
